@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
-
+[DefaultExecutionOrder(-100)]
 public class SoundManager : MonoBehaviour
 {
     // Start is called before the first frame update

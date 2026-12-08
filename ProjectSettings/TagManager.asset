@@ -14,6 +14,8 @@ TagManager:
   - Continue
   - LevelGem
   - Bullet
+  - Bpss
+  - Boss
   layers:
   - Default
   - TransparentFX
