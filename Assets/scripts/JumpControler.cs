@@ -54,4 +54,9 @@ public class JumpControler : MonoBehaviour
         onJump.Invoke();
         verticalVelocity = jumpVelocity;
     }
+    public void SpecialJump(float specialJumpVelocity)
+    {
+        onJump?.Invoke();
+        verticalVelocity = specialJumpVelocity;
+    }
 }

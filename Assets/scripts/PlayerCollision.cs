@@ -20,6 +20,8 @@ public class PlayerCollision : MonoBehaviour
     [SerializeField]
     private UnityEvent onFall;
     [SerializeField]
+    private UnityEvent onSpecialJump;
+    [SerializeField]
     private UnityEvent<Transform> onCheckpointCollected;
     [SerializeField]
     private RollControler rollController;
@@ -149,6 +151,17 @@ public void TryHitPlayer()
                 if (boss.CurrentState != BossState.Dead && boss.CurrentState != BossState.Damaged)
                 {
                     TryHitPlayer();
+                }
+            }
+        }
+        else if (collider.CompareTag("Trampoline"))
+        {
+            if (IsCharacterOnTop(hit))
+            {
+                onSpecialJump?.Invoke();
+                if (collider.TryGetComponent(out Animator animator))
+                {
+                    animator.Play("Jump", 0, 0f);
                 }
             }
         }
